@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>لعبة الدخيل اونلاين</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-panel" aria-label="لعبة الدخيل اونلاين">
+        <div class="mark" aria-hidden="true">
+          <svg viewBox="0 0 120 120" role="img">
+            <rect x="10" y="18" width="100" height="84" rx="16" fill="#111827"/>
+            <path d="M31 49c7-18 23-25 39-20 13 4 21 14 23 28 2 18-9 31-25 35-18 4-35-7-40-23" fill="none" stroke="#f7c948" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="45" cy="58" r="7" fill="#f7f7f2"/>
+            <circle cx="75" cy="58" r="7" fill="#f7f7f2"/>
+            <path d="M47 80c8 5 18 5 26 0" fill="none" stroke="#f7f7f2" stroke-width="6" stroke-linecap="round"/>
+            <path d="M88 28l14-14M96 41l17-4" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <p class="eyebrow">غرف خاصة، كلمات عربية، وكل لاعب في جهازه</p>
+          <h1>الدخيل اونلاين</h1>
+          <p class="intro">
+            أنشئ غرفة، أرسل الكود لأصدقائك، وكل لاعب يحصل على كلمته بسرية.
+            لاعب واحد فقط لا يعرف الكلمة وعليه أن ينجو من التصويت.
+          </p>
+        </div>
+      </section>
+
+      <section class="game-panel" aria-label="اللعبة">
+        <div class="status-pill" id="connectionStatus">جاري الاتصال...</div>
+
+        <div class="screen active" id="homeScreen">
+          <div class="panel-heading">
+            <h2>ادخل اللعبة</h2>
+          </div>
+
+          <label class="field">
+            <span>اسمك</span>
+            <input id="nameInput" type="text" maxlength="18" autocomplete="nickname" placeholder="مثلا: أمين">
+          </label>
+
+          <div class="action-stack">
+            <button class="primary-action" id="createRoomBtn" type="button">إنشاء غرفة</button>
+          </div>
+
+          <div class="join-box">
+            <label class="field">
+              <span>كود الغرفة</span>
+              <input id="roomCodeInput" type="text" maxlength="4" inputmode="latin" placeholder="ABCD">
+            </label>
+            <button class="secondary-action" id="joinRoomBtn" type="button">دخول الغرفة</button>
+          </div>
+        </div>
+
+        <div class="screen" id="lobbyScreen">
+          <div class="room-header">
+            <div>
+              <span class="muted-label">كود الغرفة</span>
+              <strong id="roomCodeLabel">----</strong>
+            </div>
+            <button class="icon-button" id="copyLinkBtn" type="button" title="نسخ الرابط" aria-label="نسخ الرابط">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 8h10v12H8zM6 16H4V4h12v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="host-settings" id="hostSettings">
+            <label class="field">
+              <span>الفئة</span>
+              <select id="categorySelect"></select>
+            </label>
+
+            <fieldset class="mode-group">
+              <legend>مستوى اللعب</legend>
+              <label>
+                <input type="radio" name="difficulty" value="easy" checked>
+                <span>سهل</span>
+              </label>
+              <label>
+                <input type="radio" name="difficulty" value="medium">
+                <span>متوسط</span>
+              </label>
+              <label>
+                <input type="radio" name="difficulty" value="hard">
+                <span>صعب</span>
+              </label>
+            </fieldset>
+          </div>
+
+          <div class="player-list" id="playerList"></div>
+          <button class="primary-action" id="startGameBtn" type="button">ابدأ الجولة</button>
+          <p class="notice" id="lobbyNotice">نحتاج 3 لاعبين على الأقل.</p>
+        </div>
+
+        <div class="screen" id="cardScreen">
+          <div class="round-summary">
+            <h2 id="cardTitle">كلمتك السرية</h2>
+            <p id="cardHelp">اكشفها وحدك، ثم اضغط جاهز.</p>
+          </div>
+
+          <div class="secret-card" id="secretCard">
+            <div class="card-back" id="cardBack" role="button" tabindex="0" aria-label="كشف الكلمة">
+              <svg viewBox="0 0 160 120" aria-hidden="true">
+                <rect x="20" y="16" width="120" height="88" rx="18" fill="#111827"/>
+                <path d="M51 58c6-13 17-18 29-15 11 3 17 11 19 22 1 13-7 23-19 26-13 3-26-5-30-17" fill="none" stroke="#f7c948" stroke-width="7" stroke-linecap="round"/>
+                <circle cx="64" cy="65" r="6" fill="#f7f7f2"/>
+                <circle cx="91" cy="65" r="6" fill="#f7f7f2"/>
+              </svg>
+              <p>اضغط للكشف</p>
+            </div>
+            <div class="card-front">
+              <span id="roleLabel">كلمتك</span>
+              <strong id="secretWord">...</strong>
+              <small id="hintLabel"></small>
+            </div>
+          </div>
+
+          <button class="primary-action" id="readyBtn" type="button" disabled>أنا جاهز</button>
+          <p class="notice" id="readyNotice"></p>
+        </div>
+
+        <div class="screen" id="playScreen">
+          <div class="round-summary">
+            <h2>وقت النقاش</h2>
+            <p>اسألوا بدون ذكر الكلمة مباشرة، ثم صوّتوا على اللاعب المشبوه.</p>
+          </div>
+
+          <div class="timer-box">
+            <button class="icon-button" id="timerToggle" type="button" title="تشغيل المؤقت" aria-label="تشغيل المؤقت">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14l11-7z" fill="currentColor"/>
+              </svg>
+            </button>
+            <div>
+              <span>مؤقت محلي</span>
+              <strong id="timerText">03:00</strong>
+            </div>
+          </div>
+
+          <div class="vote-grid" id="voteGrid"></div>
+          <p class="notice" id="voteNotice"></p>
+
+          <div class="end-actions">
+            <button class="secondary-action" id="revealAnswerBtn" type="button">كشف النتيجة</button>
+            <button class="primary-action" id="newRoundBtn" type="button">جولة جديدة</button>
+          </div>
+        </div>
+
+        <div class="screen" id="resultScreen">
+          <div class="round-summary">
+            <h2>النتيجة</h2>
+            <p id="answerText"></p>
+          </div>
+          <div class="player-list" id="resultList"></div>
+          <button class="primary-action" id="resultNewRoundBtn" type="button">جولة جديدة</button>
+        </div>
+      </section>
+    </main>
+
+    <template id="playerTemplate">
+      <div class="player-row">
+        <span></span>
+        <small></small>
+      </div>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
